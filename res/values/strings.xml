@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GummyFin</string>
+    <string name="setup_title">Connect to your Jellyfin server</string>
+    <string name="setup_hint">Server address, e.g. 192.168.1.10:8096</string>
+    <string name="connect">Connect</string>
+    <string name="found">Found on your network</string>
+    <string name="searching">Searching your network…</string>
+    <string name="none_found">No servers found automatically. Type the address above.</string>
+</resources>
