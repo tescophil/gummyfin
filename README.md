@@ -13,7 +13,7 @@ Everything on screen comes from your server, so web client updates and plugins t
 
 ## Install
 
-Download the APK from [Releases](https://github.com/tescophil/gummyfin/releases/latest).
+Download **[gummyfin-1.0.2.apk](https://github.com/tescophil/gummyfin/raw/main/dist/gummyfin-1.0.2.apk)**.
 
 - **Phone or tablet:** open the APK and allow the install.
 - **Fire TV or Android TV:** turn on ADB debugging in Developer options, then from a computer on the same network:
@@ -38,6 +38,7 @@ Coloured buttons, Info, Guide and Captions also work on remotes that have them.
 
 ## Limits
 
+- New: tested in a browser so far, not yet on a range of real devices.
 - Android only. Fire TV devices that run Vega OS can't install it.
 - Video plays through the system WebView, so formats depend on the device. No Dolby Atmos passthrough, and 4K is shown at the resolution the box draws its menus (normally 1080p).
 - HTTPS needs a certificate the device already trusts.
