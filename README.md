@@ -1,6 +1,9 @@
 # GummyFin
 
-<p align="center"><img src="res/drawable-xhdpi/banner.png" alt="GummyFin" width="480"></p>
+<p align="center">
+  <img src="res/drawable-xhdpi/tv_icon.png" alt="GummyFin jellyfish icon" height="200"><br>
+  <img src="res/drawable-xhdpi/banner.png" alt="GummyFin" width="480">
+</p>
 
 A client for Jellyfin servers on Fire TV and Android: a small full-screen app that shows your Jellyfin server's own web client, the way the LG webOS app does. It runs on Fire TV, Android TV, phones and tablets. GummyFin is an independent project, not made or endorsed by the Jellyfin project.
 
