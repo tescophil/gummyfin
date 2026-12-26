@@ -4,8 +4,8 @@
 # Signing: keystore/release.jks, with its password in keystore/password.txt (keep both, never commit them)
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.0.2
-CODE=3
+VERSION=1.0.3
+CODE=4
 JAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 rm -rf build && mkdir -p build/gen build/stubs build/classes dist
 

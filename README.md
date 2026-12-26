@@ -1,6 +1,6 @@
 # GummyFin
 
-<p align="center"><img src="res/drawable-xxhdpi/banner.png" alt="GummyFin" width="480"></p>
+<p align="center"><img src="res/drawable-xhdpi/banner.png" alt="GummyFin" width="480"></p>
 
 A client for Jellyfin servers on Fire TV and Android: a small full-screen app that shows your Jellyfin server's own web client, the way the LG webOS app does. One APK covers Fire TV, Android TV, phones and tablets. GummyFin is an independent project, not made or endorsed by the Jellyfin project.
 
@@ -13,15 +13,17 @@ Everything on screen comes from your server, so web client updates and plugins t
 
 ## Install
 
-Download **[gummyfin-1.0.2.apk](https://github.com/tescophil/gummyfin/raw/main/dist/gummyfin-1.0.2.apk)**.
+Download **[gummyfin.apk](https://github.com/tescophil/gummyfin/raw/main/gummyfin.apk)** (always the latest version; numbered copies are in `dist`).
 
 - **Phone or tablet:** open the APK and allow the install.
 - **Fire TV or Android TV:** turn on ADB debugging in Developer options, then from a computer on the same network:
 
   ```
   adb connect TV_IP_ADDRESS:5555
-  adb install -r gummyfin-1.0.2.apk
+  adb install -r gummyfin.apk
   ```
+
+If the Fire TV home screen shows an old icon after an update, uninstall GummyFin and install it again.
 
 Then pick your server from the list, or type its address, such as `192.168.1.10:8096`.
 
@@ -38,7 +40,7 @@ Coloured buttons, Info, Guide and Captions also work on remotes that have them.
 
 ## Limits
 
-- New: tested in a browser so far, not yet on a range of real devices.
+- New: working on a Fire TV, not yet tried on a wide range of devices.
 - Android only. Fire TV devices that run Vega OS can't install it.
 - Video plays through the system WebView, so formats depend on the device. No Dolby Atmos passthrough, and 4K is shown at the resolution the box draws its menus (normally 1080p).
 - HTTPS needs a certificate the device already trusts.
