@@ -4,8 +4,8 @@
 # Signing: keystore/release.jks, with its password in keystore/password.txt (keep both, never commit them)
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION=1.0.6
-CODE=7
+VERSION=1.0.7
+CODE=8
 JAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 
 # build <apk name> <application id> <manifest>
@@ -32,7 +32,8 @@ mkdir -p build dist
 build gummyfin com.tescophil.gummyfin AndroidManifest.xml
 
 # Fire TV ignores android:banner on apps that aren't from the Appstore. Some models show the launch activity's
-# icon instead and some the application's, so this build uses the wide banner for both.
-sed -e 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/banner"|' \
+# icon, so that is the wide banner. Others only read the application icon and force it into a square, squashing
+# anything wide, so that must stay square; it has no background because it sits on a plain tile.
+sed -e 's|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/tv_icon"|' \
     -e 's|android:name=".MainActivity"|&\n            android:icon="@drawable/banner"|' AndroidManifest.xml > build/AndroidManifest.xml
 build gummyfin-firetv com.tescophil.gummyfin.firetv build/AndroidManifest.xml
