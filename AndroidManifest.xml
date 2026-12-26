@@ -19,13 +19,8 @@
         android:largeHeap="true"
         android:usesCleartextTraffic="true">
 
-        <!-- Fire TV ignores the banner of an app that isn't from the Appstore and uses this icon instead,
-             so ic_home is wide on TVs (mipmap-television) and the ordinary square icon elsewhere.
-             Some models only read the application icon and draw it square on a plain tile, so on TVs
-             ic_launcher has no background. -->
         <activity
             android:name=".MainActivity"
-            android:icon="@mipmap/ic_home"
             android:banner="@drawable/banner"
             android:exported="true"
             android:launchMode="singleTask"

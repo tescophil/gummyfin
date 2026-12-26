@@ -2,7 +2,7 @@
 
 <p align="center"><img src="res/drawable-xhdpi/banner.png" alt="GummyFin" width="480"></p>
 
-A client for Jellyfin servers on Fire TV and Android: a small full-screen app that shows your Jellyfin server's own web client, the way the LG webOS app does. One APK covers Fire TV, Android TV, phones and tablets. GummyFin is an independent project, not made or endorsed by the Jellyfin project.
+A client for Jellyfin servers on Fire TV and Android: a small full-screen app that shows your Jellyfin server's own web client, the way the LG webOS app does. It runs on Fire TV, Android TV, phones and tablets. GummyFin is an independent project, not made or endorsed by the Jellyfin project.
 
 Everything on screen comes from your server, so web client updates and plugins that add scripts to it (such as Now and Next) work without updating the app.
 
@@ -13,17 +13,17 @@ Everything on screen comes from your server, so web client updates and plugins t
 
 ## Install
 
-Download **[gummyfin.apk](https://github.com/tescophil/gummyfin/raw/main/gummyfin.apk)** (always the latest version; numbered copies are in `dist`).
+Two downloads, always the latest version. They are the same app, but Fire TV needs its home screen picture set differently.
 
-- **Phone or tablet:** open the APK and allow the install.
-- **Fire TV or Android TV:** turn on ADB debugging in Developer options, then from a computer on the same network:
+- **Fire TV:** [gummyfin-firetv.apk](https://github.com/tescophil/gummyfin/raw/main/gummyfin-firetv.apk)
+- **Phones, tablets and Android TV:** [gummyfin.apk](https://github.com/tescophil/gummyfin/raw/main/gummyfin.apk)
 
-  ```
-  adb connect TV_IP_ADDRESS:5555
-  adb install -r gummyfin.apk
-  ```
+On a phone or tablet, open the APK and allow the install. On a TV, use the Downloader app with the link above, or turn on ADB debugging in Developer options and run this from a computer on the same network:
 
-If the Fire TV home screen shows an old icon after an update, uninstall GummyFin and install it again.
+```
+adb connect TV_IP_ADDRESS:5555
+adb install -r gummyfin-firetv.apk
+```
 
 Then pick your server from the list, or type its address, such as `192.168.1.10:8096`.
 
