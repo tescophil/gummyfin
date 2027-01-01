@@ -11,6 +11,7 @@ Everything on screen comes from your server, so web client updates and plugins t
 - TV: the TV layout at the same size as on LG TVs, driven by the remote
 - Phone and tablet: the mobile layout
 - Finds servers on the local network, remembers the last one, and keeps retrying while a server restarts
+- A phone that moves between mobile data and Wi-Fi has its connection measured again, so the server doesn't keep converting video for the slower one
 - Leaving the app on a TV stops the video, so no tuner or transcode is left running
 
 ## Install on a Fire TV

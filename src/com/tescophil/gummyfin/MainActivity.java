@@ -3,15 +3,19 @@ package com.tescophil.gummyfin;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.UiModeManager;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Point;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -811,6 +815,34 @@ public class MainActivity extends Activity {
 
     /* ---------- leaving and coming back ---------- */
 
+    /** The connection in use; each new one gets another number, also when it is Wi-Fi again. */
+    private String network;
+
+    // A phone or tablet moved to another network: the page measures the connection again (see shell.js).
+    private final BroadcastReceiver networkChange = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String now = currentNetwork();
+            if (now == null || now.equals(network)) {
+                return;
+            }
+            boolean moved = network != null;
+            network = now;
+            if (moved) {
+                web.evaluateJavascript("window.__jfwNetwork&&window.__jfwNetwork()", null);
+            }
+        }
+    };
+
+    private String currentNetwork() {
+        ConnectivityManager m = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo active = m == null ? null : m.getActiveNetworkInfo();
+        if (active == null || !active.isConnected()) {
+            return null;
+        }
+        return active.getType() + (Build.VERSION.SDK_INT >= 23 ? "/" + m.getActiveNetwork() : "");
+    }
+
     private final Runnable suspend = new Runnable() {
         @Override
         public void run() {
@@ -824,6 +856,9 @@ public class MainActivity extends Activity {
     protected void onStop() {
         super.onStop();
         stopped = true;
+        if (!tv) {
+            unregisterReceiver(networkChange);
+        }
         web.evaluateJavascript("!!(window.__jfwHidden&&window.__jfwHidden())", new ValueCallback<String>() {
             @Override
             public void onReceiveValue(String music) {
@@ -841,6 +876,10 @@ public class MainActivity extends Activity {
         stopped = false;
         ui.removeCallbacks(suspend);
         web.onResume();
+        if (!tv) {
+            // Tells the current network straight away, so a change while the app was left counts too.
+            registerReceiver(networkChange, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+        }
     }
 
     @Override
