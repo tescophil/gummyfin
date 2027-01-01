@@ -132,8 +132,22 @@
         return !!playing('audio');
     };
 
+    // The client measures the connection once an hour. A phone that comes home from mobile data would keep the low speed
+    // until then, and the server would convert everything to fit it. Starting the page again makes it measure afresh;
+    // that waits until nothing is open in the player and nothing is being typed.
+    var moved = false;
+    window.__jfwNetwork = function () { moved = true; };
+    function idle() {
+        var list = document.querySelectorAll('video,audio');
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].srcObject || (list[i].getAttribute('src') && !list[i].ended)) { return false; }
+        }
+        return !isText(document.activeElement);
+    }
+
     var awake = false;
     setInterval(function () {
+        if (moved && idle()) { moved = false; location.reload(); return; }
         var now = !!playing('video');
         if (now !== awake) { awake = now; bridge.setKeepAwake(now); }
     }, 2000);
